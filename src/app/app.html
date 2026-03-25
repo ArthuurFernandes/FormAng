@@ -1,0 +1,202 @@
+<main class="page">
+  <section class="card">
+    <header class="hero">
+      <img
+        class="brand-image"
+        src="/img/ifes-horizontal-cor.png"
+        alt="Logo do IFES"
+      />
+      <h1>Formulario de cadastro para alunos</h1>
+      <p class="subtitle">
+        Preencha os campos abaixo. Todos os campos marcados com
+        <span class="required">*</span>
+        sao obrigatorios.
+      </p>
+    </header>
+
+    <form #cadastroForm="ngForm" class="form" novalidate (ngSubmit)="onSubmit(cadastroForm)">
+      <div class="grid">
+        <div class="field">
+          <label for="nome">Nome Completo <span class="required">*</span></label>
+          <input
+            id="nome"
+            name="nome"
+            type="text"
+            autocomplete="name"
+            [(ngModel)]="cadastro.nome"
+            #nome="ngModel"
+            required
+            minlength="3"
+            placeholder="Digite seu nome completo"
+          />
+
+          @if (nome.invalid && (nome.touched || nome.dirty) && nome.errors?.['required']) {
+            <p class="error">O nome e obrigatorio.</p>
+          }
+
+          @if (nome.invalid && (nome.touched || nome.dirty) && nome.errors?.['minlength']) {
+            <p class="error">O nome deve ter no minimo 3 caracteres.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail <span class="required">*</span></label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            email
+            autocomplete="email"
+            [(ngModel)]="cadastro.email"
+            #email="ngModel"
+            required
+            placeholder="voce@exemplo.com"
+          />
+
+          @if (email.invalid && (email.touched || email.dirty) && email.errors?.['required']) {
+            <p class="error">O e-mail e obrigatorio.</p>
+          }
+
+          @if (email.invalid && (email.touched || email.dirty) && email.errors?.['email']) {
+            <p class="error">Informe um e-mail valido.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="idade">Idade <span class="required">*</span></label>
+          <input
+            id="idade"
+            name="idade"
+            type="number"
+            min="18"
+            [(ngModel)]="cadastro.idade"
+            #idade="ngModel"
+            required
+            placeholder="18"
+          />
+
+          @if (idade.invalid && (idade.touched || idade.dirty) && idade.errors?.['required']) {
+            <p class="error">A idade e obrigatoria.</p>
+          }
+
+          @if (idade.invalid && (idade.touched || idade.dirty) && idade.errors?.['min']) {
+            <p class="error">A idade minima e 18 anos.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="genero">Genero <span class="required">*</span></label>
+          <select
+            id="genero"
+            name="genero"
+            [(ngModel)]="cadastro.genero"
+            #genero="ngModel"
+            required
+          >
+            <option value="">Selecione um genero</option>
+            @for (item of generos; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+
+          @if (genero.invalid && (genero.touched || genero.dirty) && genero.errors?.['required']) {
+            <p class="error">O genero e obrigatorio.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="senha">Senha <span class="required">*</span></label>
+          <input
+            id="senha"
+            name="senha"
+            type="password"
+            autocomplete="new-password"
+            [(ngModel)]="cadastro.senha"
+            #senha="ngModel"
+            required
+            minlength="6"
+            placeholder="Minimo de 6 caracteres"
+          />
+
+          @if (senha.invalid && (senha.touched || senha.dirty) && senha.errors?.['required']) {
+            <p class="error">A senha e obrigatoria.</p>
+          }
+
+          @if (senha.invalid && (senha.touched || senha.dirty) && senha.errors?.['minlength']) {
+            <p class="error">A senha deve ter no minimo 6 caracteres.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="confirmarSenha">Confirmar Senha <span class="required">*</span></label>
+          <input
+            id="confirmarSenha"
+            name="confirmarSenha"
+            type="password"
+            autocomplete="new-password"
+            [(ngModel)]="cadastro.confirmarSenha"
+            #confirmarSenha="ngModel"
+            [appMatchPassword]="cadastro.senha"
+            required
+            placeholder="Repita a senha"
+          />
+
+          @if (confirmarSenha.invalid && (confirmarSenha.touched || confirmarSenha.dirty) && confirmarSenha.errors?.['required']) {
+            <p class="error">A confirmacao de senha e obrigatoria.</p>
+          }
+
+          @if (confirmarSenha.invalid && (confirmarSenha.touched || confirmarSenha.dirty) && confirmarSenha.errors?.['passwordMismatch']) {
+            <p class="error">A confirmacao deve ser igual ao campo senha.</p>
+          }
+        </div>
+
+        <div class="field field-full">
+          <label for="cidade">Cidade <span class="required">*</span></label>
+          <input
+            id="cidade"
+            name="cidade"
+            type="text"
+            autocomplete="address-level2"
+            [(ngModel)]="cadastro.cidade"
+            #cidade="ngModel"
+            required
+            placeholder="Digite sua cidade"
+          />
+
+          @if (cidade.invalid && (cidade.touched || cidade.dirty) && cidade.errors?.['required']) {
+            <p class="error">A cidade e obrigatoria.</p>
+          }
+        </div>
+
+        <div class="field field-full">
+          <label class="checkbox-label" for="termos">
+            <input
+              id="termos"
+              name="termos"
+              type="checkbox"
+              [(ngModel)]="cadastro.termos"
+              #termos="ngModel"
+              required
+            />
+            Aceito os termos de uso <span class="required">*</span>
+          </label>
+
+          @if (termos.invalid && (termos.touched || termos.dirty) && termos.errors?.['required']) {
+            <p class="error">Voce precisa aceitar os termos para continuar.</p>
+          }
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="!cadastroForm.form.valid">Cadastrar</button>
+        <button type="button" class="secondary" (click)="resetForm(cadastroForm)">
+          Limpar
+        </button>
+      </div>
+    </form>
+  </section>
+
+  @if (resumoCadastro; as resumo) {
+    <app-resumo-modal [resumo]="resumo" (fechar)="fecharResumo()" />
+  }
+</main>
